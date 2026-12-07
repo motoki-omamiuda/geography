@@ -1,0 +1,6 @@
+__pycache__/
+# 書き出した動画(serve.py が保存する)
+video/
+# 変換の道具の依存ライブラリと、地域ごとに作るデータ
+tools/plateau-converter/node_modules/
+region-data/

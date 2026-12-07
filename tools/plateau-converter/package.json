@@ -1,0 +1,9 @@
+{
+  "name": "plateau-converter",
+  "private": true,
+  "type": "module",
+  "description": "PLATEAU の建物(3D Tiles)を地形3D用の軽い形式に変換する(下ごしらえ用。アプリ本体には含めない)",
+  "dependencies": {
+    "draco3d": "^1.5.7"
+  }
+}

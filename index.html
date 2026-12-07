@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地形3D</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles/page-style.css">
+</head>
+<body>
+<aside>
+  <h1>地形3D</h1>
+  <p class="note">左ドラッグで移動、右ドラッグ(または Shift / Ctrl + ドラッグ)で回転・傾き、ホイールでカーソルの位置へ拡大縮小、ダブルクリックで拡大します。</p>
+
+  <fieldset>
+    <legend>動画の書き出し(1920×1080 の MP4)</legend>
+    <p class="note">1コマずつ描いて書き出すので、GPU が無いパソコンでもなめらかな動画になります(書き出しには時間がかかります)。</p>
+    <label><span>フレームレート</span><select id="fps"><option selected>30</option><option>60</option></select></label>
+    <div class="row"><button id="recordBtn">動きの記録を始める</button></div>
+    <label><span>1周の秒数</span><input id="orbitSec" type="number" min="3" max="300" value="20"></label>
+    <div class="row"><button id="orbitBtn">今の場所で1周回して書き出す</button></div>
+    <div class="row"><button id="cancelBtn" hidden>書き出しを中止</button></div>
+    <div id="resumeBox" hidden>
+      <p id="resumeInfo" class="note"></p>
+      <div class="row"><button id="resumeBtn">続きから書き出す</button><button id="discardBtn">破棄する</button></div>
+    </div>
+  </fieldset>
+  <div id="status"></div>
+  <div id="prefetchStatus" class="note"></div>
+</aside>
+<main id="stage"><canvas id="view"></canvas></main>
+<script>
+  // 起動に失敗したとき(古いファイルが残っている・読み込めないなど)に、理由を画面に出す
+  const showStartError = (msg) => { document.getElementById('status').textContent = `起動に失敗しました: ${msg}(Ctrl+Shift+R で読み込み直してください)`; };
+  window.addEventListener('error', (e) => showStartError(e.message || '読み込みエラー'));
+  window.addEventListener('unhandledrejection', (e) => showStartError(e.reason?.message || String(e.reason)));
+</script>
+<script type="module" src="program/start-app.js" onerror="showStartError('program/start-app.js を読み込めません')"></script>
+</body>
+</html>
